@@ -12,7 +12,7 @@ export default function Nav({ v }: { v: MobileVals }) {
       <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "12px", letterSpacing: ".3em", color: "#1c1a17" }}>DINARY</span>
     </a>
     <div style={{ display: "flex", alignItems: "center", gap: "2px" }}>
-      <a href="#start" onClick={v.closeMenu} style={{ display: "inline-flex", alignItems: "center", height: "36px", padding: "0 15px", borderRadius: "999px", background: "#1c1a17", color: "#fbfaf6", fontSize: "13px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500" }} className="hv-brick">베타 참여</a>
+      <a href="#start" onClick={v.closeMenu} style={{ display: "inline-flex", alignItems: "center", height: "36px", padding: "0 15px", borderRadius: "999px", background: "#1c1a17", color: "#fbfaf6", fontSize: "13px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500" }} className="hv-brick">다운로드</a>
       <button type="button" onClick={v.toggleMenu} aria-label="메뉴" aria-expanded={v.menuOpen} style={{ all: "unset", cursor: "pointer", width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}>
         {v.menuClosed && (<><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" strokeWidth="1.7" strokeLinecap="round"><path d="M4 8h16M4 16h16"></path></svg></>)}
         {v.menuOpen && (<><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" strokeWidth="1.7" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></>)}
@@ -27,10 +27,10 @@ export default function Nav({ v }: { v: MobileVals }) {
         </Fragment>))}
       </ul>
       <div style={{ marginTop: "32px" }}><div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "8px" }}>
-  <a href={v.iosBetaUrl} style={{ display: "flex", flexDirection: "column", justifyContent: "center", height: "60px", padding: "0 16px", borderRadius: "16px", background: "#1c1a17", color: "#fbfaf6", boxSizing: "border-box" }} className="hv-brick"><span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9px", letterSpacing: ".14em", color: "#cdc6b8" }}>BETA · iOS</span><span style={{ fontSize: "16px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "3px" }}>iPhone으로 참여</span></a>
-  <a href={v.androidBetaUrl} style={{ display: "flex", flexDirection: "column", justifyContent: "center", height: "60px", padding: "0 16px", borderRadius: "16px", background: "#1c1a17", color: "#fbfaf6", boxSizing: "border-box" }} className="hv-brick"><span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9px", letterSpacing: ".14em", color: "#cdc6b8" }}>BETA · ANDROID</span><span style={{ fontSize: "16px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "3px" }}>Android로 참여</span></a>
+  <a href={v.iosStoreUrl} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", justifyContent: "center", height: "60px", padding: "0 16px", borderRadius: "16px", background: "#1c1a17", color: "#fbfaf6", boxSizing: "border-box" }} className="hv-brick"><span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9px", letterSpacing: ".14em", color: "#cdc6b8" }}>App Store에서 다운로드</span><span style={{ fontSize: "16px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "3px" }}>iPhone</span></a>
+  <a href={v.androidBetaUrl} style={{ display: "flex", flexDirection: "column", justifyContent: "center", height: "60px", padding: "0 16px", borderRadius: "16px", background: "#1c1a17", color: "#fbfaf6", boxSizing: "border-box" }} className="hv-brick"><span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9px", letterSpacing: ".14em", color: "#cdc6b8" }}>ANDROID</span><span style={{ fontSize: "16px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "3px" }}>Android 베타 참여</span></a>
 </div></div>
-      <div style={{ marginTop: "14px", fontSize: "12.5px", color: "#8a8377" }}>iOS · Android · 지금 베타 테스트 중</div>
+      <div style={{ marginTop: "14px", fontSize: "12.5px", color: "#8a8377" }}>iOS 정식 출시 · Android는 곧 출시돼요</div>
     </div>
   </>)}
 </header>

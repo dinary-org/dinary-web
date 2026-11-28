@@ -6,7 +6,7 @@
  * 서버 렌더와 첫 화면에서는 둘 다 그리고 CSS(.landing-desktop / .landing-mobile)로 하나만 보이게 한 뒤, 마운트 후 하나만 남깁니다.
  */
 import { Component, type CSSProperties, type TouchEvent } from "react";
-import { betaLinks } from "@/lib/site";
+import { betaLinks, storeLinks } from "@/lib/site";
 import {
   ANNIV, BOWL_NEEDS, CAL, DOW, FAN, FOOT, JOURNAL, MAP_F, P, PICKS, PIN_C, POINTS,
   REC_MODES, REVISITS, SECTIONS, SHARE, SOCIAL, STEPS, WISH_F, type SocialId,
@@ -209,7 +209,7 @@ export default class Landing extends Component<Record<string, never>, State> {
     const map = this.featureVals("map");
     const wish = this.featureVals("wish");
     return {
-      iosBetaUrl: betaLinks.ios,
+      iosStoreUrl: storeLinks.ios,
       androidBetaUrl: betaLinks.android,
       navBg: y > 24 ? "rgba(255,255,255,.9)" : "transparent",
       navBorder: y > 24 ? "rgba(228,230,234,.9)" : "transparent",
@@ -275,7 +275,8 @@ export default class Landing extends Component<Record<string, never>, State> {
     const go = this.go;
     return {
       ...v,
-      storeUrl: /iPhone|iPad/.test(ua) ? betaLinks.ios : betaLinks.android,
+      storeUrl: /iPhone|iPad/.test(ua) ? storeLinks.ios : betaLinks.android,
+      storeLabel: /iPhone|iPad/.test(ua) ? "iOS 다운로드" : "Android 베타 참여",
       ph: phone("--mph"),
       phSm: phone("--mph-sm"),
       heroStageH: "calc(864px * var(--mph-sm) + 60px)",

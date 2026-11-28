@@ -20,9 +20,9 @@ export default function Footer({ v }: { v: DesktopVals }) {
         </ul>
       </nav>
       <div>
-        <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".24em", color: "#8a8377" }}>베타 테스트</div>
+        <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".24em", color: "#8a8377" }}>다운로드</div>
         <ul style={{ listStyle: "none", margin: "20px 0 0", padding: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
-          <li><a href={v.iosBetaUrl} style={{ fontSize: "14.5px", color: "#6b665e" }} className="hv-link">iPhone 베타 참여</a></li>
+          <li><a href={v.iosStoreUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "14.5px", color: "#6b665e" }} className="hv-link">iOS 다운로드</a></li>
           <li><a href={v.androidBetaUrl} style={{ fontSize: "14.5px", color: "#6b665e" }} className="hv-link">Android 베타 참여</a></li>
         </ul>
       </div>

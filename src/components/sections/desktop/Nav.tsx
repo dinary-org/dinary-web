@@ -16,7 +16,7 @@ export default function Nav({ v }: { v: DesktopVals }) {
           <li><a href={s.href} style={{ fontSize: "14px", color: "#6b665e" }} className="hv-ink">{s.label}</a></li>
         </Fragment>))}
       </ul>
-    <a href="#start" style={{ display: "inline-flex", alignItems: "center", gap: "8px", borderRadius: "999px", background: "#1c1a17", color: "#fbfaf6", padding: "10px 20px", fontSize: "13.5px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", transition: "background .3s" }} className="hv-brick">베타 테스트 참여하기</a>
+    <a href={v.iosStoreUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", borderRadius: "999px", background: "#1c1a17", color: "#fbfaf6", padding: "10px 20px", fontSize: "13.5px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", transition: "background .3s" }} className="hv-brick">iOS 다운로드</a>
   </nav>
 </header>
 </>

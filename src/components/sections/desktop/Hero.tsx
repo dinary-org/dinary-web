@@ -10,13 +10,13 @@ export default function Hero({ v }: { v: DesktopVals }) {
       <h1 style={{ margin: "0", fontFamily: "var(--site-serif)", fontWeight: "400", fontSize: "clamp(36px,5.6vw,72px)", lineHeight: "1.14", letterSpacing: "-.035em", color: "#1c1a17" }}>찍는 순간 남는<br />나만의 <span style={{ position: "relative", display: "inline-block", background: "linear-gradient(transparent 72%, #f0d3c3 72%, #f0d3c3 92%, transparent 92%)" }}>맛집 기록</span></h1>
       <p style={{ margin: "32px 0 0", maxWidth: "30em", fontSize: "clamp(16px,1.3vw,17px)", lineHeight: "1.85", color: "#6b665e", textWrap: "pretty" }}>다이너리(DINARY)는 사진으로 쓰는 식사 일기예요. 지도 앱의 별점과 리뷰는 누구에게나 같은 정보지만, DINARY에는 그 가게에서 보낸 <span style={{ color: "#1c1a17" }}>나만의 한 끼와 기억</span>이 남아요.</p>
       <div style={{ marginTop: "40px", display: "flex", flexWrap: "wrap", gap: "10px" }}>
-        <a href={v.iosBetaUrl} style={{ display: "flex", flexDirection: "column", justifyContent: "center", minWidth: "168px", height: "58px", padding: "0 24px", borderRadius: "16px", background: "#1c1a17", color: "#fbfaf6", transition: "background .3s" }} className="hv-brick">
-          <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9.5px", letterSpacing: ".16em", color: "#cdc6b8" }}>JOIN THE BETA · iOS</span>
-          <span style={{ fontSize: "17px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "2px" }}>iPhone으로 참여</span>
+        <a href={v.iosStoreUrl} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", justifyContent: "center", minWidth: "168px", height: "58px", padding: "0 24px", borderRadius: "16px", background: "#1c1a17", color: "#fbfaf6", transition: "background .3s" }} className="hv-brick">
+          <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9.5px", letterSpacing: ".16em", color: "#cdc6b8" }}>App Store에서 다운로드</span>
+          <span style={{ fontSize: "17px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "2px" }}>iPhone</span>
         </a>
         <a href={v.androidBetaUrl} style={{ display: "flex", flexDirection: "column", justifyContent: "center", minWidth: "168px", height: "58px", padding: "0 24px", borderRadius: "16px", background: "#1c1a17", color: "#fbfaf6", transition: "background .3s" }} className="hv-brick">
-          <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9.5px", letterSpacing: ".16em", color: "#cdc6b8" }}>JOIN THE BETA · ANDROID</span>
-          <span style={{ fontSize: "17px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "2px" }}>Android로 참여</span>
+          <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9.5px", letterSpacing: ".16em", color: "#cdc6b8" }}>ANDROID</span>
+          <span style={{ fontSize: "17px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "2px" }}>Android 베타 참여</span>
         </a>
       </div>
     </div>
