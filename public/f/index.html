@@ -25,7 +25,7 @@
   <div class="body">
     <p>아래 버튼을 누르면 DINARY 앱에서 이 폴더를 열고, 마음에 드는 가게를 내 위시에 담을 수 있어요.</p>
     <a id="open" class="open" href="#">앱에서 열기</a>
-    <a class="install" href="/beta">DINARY 설치하기</a>
+    <a id="install" class="install" href="https://apps.apple.com/kr/app/id6823849229">DINARY 설치하기</a>
     <p class="note" id="note">앱이 열리지 않으면 DINARY 를 먼저 설치하고 로그인한 뒤 이 링크를 다시 눌러 주세요.</p>
   </div>
 </div></main>
@@ -34,6 +34,10 @@
   // 앱 안의 받은 위시 폴더 화면: dinary://wish/shared?t=<token>
   // 카카오톡 등은 https 링크만 눌리게 보여 주므로, 이 페이지가 중간에서 앱으로 넘겨 줍니다.
   // 폴더 내용은 앱에서만 불러와요(링크를 가진 로그인 사용자). 이 페이지는 토큰을 앱에 건네기만 합니다.
+  // 설치 단추: iPhone 은 App Store(정식 출시), Android 는 아직 베타 안내 페이지로 보냅니다. src/lib/site.ts 와 같은 규칙이에요.
+  if (/android/i.test(navigator.userAgent)) {
+    document.getElementById("install").href = "/beta/android";
+  }
   var t = new URLSearchParams(location.search).get("t") || "";
   if (!/^[0-9a-f]{32}$/.test(t)) {
     document.getElementById("open").style.display = "none";
