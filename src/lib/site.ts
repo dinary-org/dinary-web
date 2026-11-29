@@ -24,17 +24,9 @@ export const site = {
 } as const;
 
 /**
- * 스토어 주소. iOS 는 2026-11 정식 출시되어 사이트의 iPhone 단추가 모두 App Store 로 갑니다.
+ * 스토어 주소. iOS · Android 모두 정식 출시되어 사이트의 설치 단추가 모두 스토어로 갑니다.
  */
 export const storeLinks = {
   ios: "https://apps.apple.com/kr/app/id6823849229",
-};
-
-/**
- * 베타 테스트 참여 안내 페이지(public/beta-ios.html · public/beta.html).
- * iOS 는 정식 출시로 사이트 단추에서 빠졌지만 /beta/ios 페이지는 그대로 둡니다. Android 단추는 아직 여기를 가리킵니다.
- */
-export const betaLinks = {
-  ios: "/beta/ios",
-  android: "/beta/android",
+  android: "https://play.google.com/store/apps/details?id=app.dinary",
 };

@@ -23,12 +23,12 @@ export default function Closing({ v }: { v: DesktopVals }) {
           <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9.5px", letterSpacing: ".16em", color: "#6b665e" }}>App Store에서 다운로드</span>
           <span style={{ fontSize: "18px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "2px" }}>iPhone</span>
         </a>
-        <a href={v.androidBetaUrl} style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", minWidth: "180px", height: "62px", padding: "0 26px", borderRadius: "16px", background: "#fbfaf6", color: "#1c1a17", boxSizing: "border-box", transition: "background .3s" }} className="hv-blush">
-          <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9.5px", letterSpacing: ".16em", color: "#6b665e" }}>ANDROID</span>
-          <span style={{ fontSize: "18px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "2px" }}>Android 베타 참여</span>
+        <a href={v.androidStoreUrl} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", minWidth: "180px", height: "62px", padding: "0 26px", borderRadius: "16px", background: "#fbfaf6", color: "#1c1a17", boxSizing: "border-box", transition: "background .3s" }} className="hv-blush">
+          <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "9.5px", letterSpacing: ".16em", color: "#6b665e" }}>Google Play에서 다운로드</span>
+          <span style={{ fontSize: "18px", fontFamily: "var(--dinary-font-sans-md)", fontWeight: "500", marginTop: "2px" }}>Android</span>
         </a>
       </div>
-      <div style={{ marginTop: "20px", fontSize: "12.5px", color: "#a29a8c" }}>구글 또는 애플 계정으로 간편하게 시작해요 · iOS 정식 출시 · Android는 곧 출시돼요</div>
+      <div style={{ marginTop: "20px", fontSize: "12.5px", color: "#a29a8c" }}>구글 또는 애플 계정으로 간편하게 시작해요</div>
     </div>
   </div>
   <div aria-hidden="true" style={{ marginTop: "clamp(64px,7vw,80px)", overflow: "hidden" }}>

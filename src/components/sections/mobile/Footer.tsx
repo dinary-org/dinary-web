@@ -22,7 +22,7 @@ export default function Footer({ v }: { v: MobileVals }) {
           <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10px", letterSpacing: ".22em", color: "#8a8377" }}>다운로드</div>
           <ul style={{ listStyle: "none", margin: "14px 0 0", padding: "0", display: "flex", flexDirection: "column" }}>
             <li><a href={v.iosStoreUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", padding: "7px 0", fontSize: "14px", color: "#6b665e" }} className="hv-link">iOS 다운로드</a></li>
-            <li><a href={v.androidBetaUrl} style={{ display: "block", padding: "7px 0", fontSize: "14px", color: "#6b665e" }} className="hv-link">Android 베타 참여</a></li>
+            <li><a href={v.androidStoreUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", padding: "7px 0", fontSize: "14px", color: "#6b665e" }} className="hv-link">Android 다운로드</a></li>
           </ul>
         </div>
         <div>

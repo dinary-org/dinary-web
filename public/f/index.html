@@ -34,9 +34,9 @@
   // 앱 안의 받은 위시 폴더 화면: dinary://wish/shared?t=<token>
   // 카카오톡 등은 https 링크만 눌리게 보여 주므로, 이 페이지가 중간에서 앱으로 넘겨 줍니다.
   // 폴더 내용은 앱에서만 불러와요(링크를 가진 로그인 사용자). 이 페이지는 토큰을 앱에 건네기만 합니다.
-  // 설치 단추: iPhone 은 App Store(정식 출시), Android 는 아직 베타 안내 페이지로 보냅니다. src/lib/site.ts 와 같은 규칙이에요.
+  // 설치 단추: iPhone 은 App Store, Android 는 Google Play. src/lib/site.ts 와 같은 주소예요.
   if (/android/i.test(navigator.userAgent)) {
-    document.getElementById("install").href = "/beta/android";
+    document.getElementById("install").href = "https://play.google.com/store/apps/details?id=app.dinary";
   }
   var t = new URLSearchParams(location.search).get("t") || "";
   if (!/^[0-9a-f]{32}$/.test(t)) {

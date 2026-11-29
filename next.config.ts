@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { storeLinks } from "./src/lib/site";
 
 // code-server strips this prefix before forwarding requests to Next.js.
 const devProxyPath = process.env.NODE_ENV === "development"
@@ -11,13 +12,17 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     path: `${devProxyPath}/_next/image`,
   },
+  // 예전 베타 안내 주소(/beta · /beta/android · /beta/ios)는 페이지를 없애고 스토어로 넘겨 줍니다.
+  // 인스타그램 스토리 등에 이미 나간 링크가 깨지지 않게 하려는 것입니다.
+  async redirects() {
+    return [
+      { source: "/beta/ios", destination: storeLinks.ios, permanent: true },
+      { source: "/beta/android", destination: storeLinks.android, permanent: true },
+      { source: "/beta", destination: storeLinks.android, permanent: true },
+    ];
+  },
   async rewrites() {
     return [
-      // 베타 테스터 안내 페이지. Next 레이아웃 없이 정적 HTML 그대로 내보냅니다.
-      { source: "/beta", destination: "/beta.html" },
-      { source: "/beta/", destination: "/beta.html" },
-      { source: "/beta/android", destination: "/beta.html" },
-      { source: "/beta/ios", destination: "/beta-ios.html" },
       // 개인정보 처리방침 · 이용약관 · 계정 삭제 안내. dinary-app 의 site/ 페이지를 옮겨 온 정적 HTML 입니다.
       // 앱은 끝에 / 가 붙은 주소(/privacy/)를 열어 /privacy 로 넘어옵니다.
       { source: "/privacy", destination: "/privacy/index.html" },
