@@ -132,7 +132,7 @@ export default class Landing extends Component<Record<string, never>, State> {
       recModes: REC_MODES.map(([id, label, body], i) => {
         const on = rec === id;
         return {
-          n: i + 1, label, body, active: on, bg: on ? "#fbfaf6" : "transparent", border: on ? "#d8d3c8" : "transparent",
+          n: i + 1, label, body, active: on, bg: on ? "#fbfaf6" : "transparent", border: on ? "var(--brick)" : "var(--line-soft)",
           numColor: on ? "#b4552d" : "#a29a8c", titleSize: on ? "33px" : "17px", titleColor: on ? "#1c1a17" : "#a29a8c",
           pick: () => this.setState({ rec: id }),
         };
@@ -183,7 +183,7 @@ export default class Landing extends Component<Record<string, never>, State> {
           n: i + 1, title: y.title, body: y.body, group: y.group,
           head: i === 0 || SOCIAL[i - 1].group !== y.group,
           headGap: i === 0 ? "0" : "14px", headPad: i === 0 ? "0" : "18px", headLine: i === 0 ? "none" : "1px solid #e2ddd2",
-          active: on, bg: on ? "#fbfaf6" : "transparent", border: on ? "#d8d3c8" : "transparent", numColor: on ? "#b4552d" : "#8a8377",
+          active: on, bg: on ? "#fbfaf6" : "transparent", border: on ? "var(--brick)" : "var(--line-soft)", numColor: on ? "#b4552d" : "#8a8377",
           pick: () => this.setState({ comm: y.id }),
         };
       }),
@@ -198,7 +198,7 @@ export default class Landing extends Component<Record<string, never>, State> {
     const pick = (i: number) => () => (key === "map" ? this.setState({ mapF: i }) : this.setState({ wishF: i }));
     const f = (i: number) => {
       const on = cur === i;
-      return { active: on, bg: on ? "#fbfaf6" : "transparent", border: on ? "#d8d3c8" : "transparent", num: on ? "#b4552d" : "#8a8377", pick: pick(i) };
+      return { active: on, bg: on ? "#fbfaf6" : "transparent", border: on ? "var(--brick)" : "var(--line-soft)", num: on ? "#b4552d" : "#8a8377", pick: pick(i) };
     };
     return { f: [f(0), f(1), f(2)] as const, is: [cur === 0, cur === 1, cur === 2] as const, pick };
   }
@@ -211,8 +211,8 @@ export default class Landing extends Component<Record<string, never>, State> {
     return {
       iosStoreUrl: storeLinks.ios,
       androidStoreUrl: storeLinks.android,
-      navBg: y > 24 ? "rgba(255,255,255,.9)" : "transparent",
-      navBorder: y > 24 ? "rgba(228,230,234,.9)" : "transparent",
+      navBg: y > 24 ? "var(--page-veil)" : "transparent",
+      navBorder: y > 24 ? "var(--line-soft)" : "transparent",
       sections: SECTIONS.map(([id, label]) => ({ href: "#" + id, label })),
       footSections: FOOT.map(([id, label]) => ({ href: "#" + id, label })),
       ...this.recVals(),
@@ -225,7 +225,7 @@ export default class Landing extends Component<Record<string, never>, State> {
       wf0: wish.f[0], wf1: wish.f[1], wf2: wish.f[2], wishIs0: wish.is[0], wishIs1: wish.is[1], wishIs2: wish.is[2],
       heroStageH: "var(--hero-h)",
       steps: STEPS.map((x, i) => ({
-        n: i + 1, verb: x.verb, active: i === step, color: i <= step ? "#b4552d" : "#a29a8c", bar: i <= step ? "#b4552d" : "#d8d3c8", pick: () => go(i),
+        n: i + 1, verb: x.verb, active: i === step, color: i <= step ? "var(--brick)" : "var(--faint)", bar: i <= step ? "#b4552d" : "#d8d3c8", pick: () => go(i),
       })),
       step: { ...STEPS[step], no: "0" + (step + 1), hasNote: !!STEPS[step].note },
       isStep0: step === 0, notStep0: step !== 0, isStep1: step === 1, isStep2: step === 2, isStep3: step === 3,
@@ -244,7 +244,7 @@ export default class Landing extends Component<Record<string, never>, State> {
       coupleHome: coupleTab === "home",
       coupleAnniv: coupleTab === "anniv",
       coupleTabs: ([["home", "우리 도장"], ["anniv", "우리의 기념일"]] as const).map(([id, label]) => ({
-        label, active: coupleTab === id, bg: coupleTab === id ? "#c95b63" : "transparent", fg: coupleTab === id ? "#fbfaf6" : "#6b665e",
+        label, active: coupleTab === id, bg: coupleTab === id ? "var(--couple-strong)" : "transparent", fg: coupleTab === id ? "#fbfaf6" : "#6b665e",
         pick: () => this.setState({ coupleTab: id }),
       })),
       couple: {
@@ -284,8 +284,8 @@ export default class Landing extends Component<Record<string, never>, State> {
       menuClosed: !menu,
       toggleMenu: () => this.setState((st) => ({ menu: !st.menu })),
       closeMenu: () => this.setState({ menu: false }),
-      navBg: menu ? "#ffffff" : v.navBg,
-      navBorder: menu ? "#e4e6ea" : v.navBorder,
+      navBg: menu ? "var(--page)" : v.navBg,
+      navBorder: menu ? "var(--line-soft)" : v.navBorder,
       showBar: y > 700 && !menu,
       menuLinks: FOOT.map(([id, label], i) => ({ href: "#" + id, label, n: "0" + (i + 1) })),
       swipeStart: (e: TouchEvent) => {
@@ -319,7 +319,7 @@ export default class Landing extends Component<Record<string, never>, State> {
   renderDesktop() {
     const v = this.desktopVals();
     return (
-      <div className="landing-desktop" style={{ position: "relative", background: "#ffffff", overflowX: "hidden", minHeight: "100vh" }}>
+      <div className="landing-desktop" style={{ position: "relative", background: "var(--page)", overflowX: "clip", minHeight: "100vh" }}>
         <DNav v={v} />
         <main>
           <DHero v={v} />
@@ -344,7 +344,7 @@ export default class Landing extends Component<Record<string, never>, State> {
     return (
       <div
         className="landing-mobile"
-        style={{ position: "relative", maxWidth: "440px", margin: "0 auto", background: "#ffffff", overflowX: "hidden", minHeight: "100vh", boxShadow: "0 0 0 1px #ddd8cd" }}
+        style={{ position: "relative", maxWidth: "440px", margin: "0 auto", background: "var(--page)", overflowX: "clip", minHeight: "100vh", boxShadow: "0 0 0 1px var(--line)" }}
       >
         <MNav v={v} />
         <main>

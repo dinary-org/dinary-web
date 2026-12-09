@@ -1,3 +1,8 @@
+/* Hallmark · redesign: restyle (brand kept) · genre: editorial · theme: brand (by request: keep brand identity; DINARY app src/theme: paper, ink, brick; Gowun Batang + Noto Sans KR) · job: download the app · hero: Settled (photograph and the record it became) · nav: wordmark left, section links, one action · footer: wordmark over link columns · signature: a table photographed from above beside the record that photo turned into */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, the section order and phone-led compositions are kept by design; cut eyebrows, section numbers, list counters, halos, the watermark and the marker band to earn R */
+/* Hallmark · waive 65 · paper #f6f3ec, Gowun Batang and brick #b4552d are named in the app's src/theme · the product's own palette and title face, carried onto its site */
+/* Hallmark · dropped eyebrows "WHY DINARY", "QUARTERLY RECAP", "START YOUR DINARY", section numbers 01–08, story topic labels "01 · 지도" etc. · 54 names them */
+
 /* 디자인(Claude Design · DINARY Website)은 브라우저 기본 스타일 위에서 그려졌습니다. 리셋(preflight)은 쓰지 않습니다. */
 
 /* DINARY 앱 src/theme 의 C(색) · F(글꼴) 와 같은 값 — 디자인 시스템(dinary-mobile) styles.css 그대로 */
@@ -19,13 +24,39 @@
   --dinary-font-sans-bd: var(--dinary-font-sans);
   /* 한글이 섞인 라벨은 Noto 로 이어 받습니다(디자인과 같음) */
   --dinary-font-mono: var(--font-jetbrains), var(--font-noto), ui-monospace, Menlo, monospace;
+
+  /* 페이지 팔레트 — 앱 토큰에서만 고릅니다. 흰 바탕 · 차가운 회색 띠를 종이색으로 바꿨습니다. */
+  --ink: var(--dinary-ink);
+  --card: var(--dinary-card);
+  --paper: var(--dinary-paper);
+  --brick: var(--dinary-brick);
+  --brick-deep: #8f4425;
+  --brick-soft: var(--dinary-brick-soft);
+  --line: var(--dinary-line);
+  --line-soft: var(--dinary-line-soft);
+  --muted: var(--dinary-muted);
+  --faint: #736c62;               /* 앱의 #8a8377 보다 한 단계 진하게: 종이 위 캡션 대비 4.5:1 */
+  --quiet: #a29a8c;
+  --on-ink-muted: #cdc6b8;
+  --page: var(--dinary-card);       /* 기본 바탕(예전 #ffffff) */
+  --band: var(--dinary-paper);      /* 쉬어 가는 띠(예전 #f5f6f8) */
+  --page-veil: rgba(251, 250, 246, 0.88);
+  --couple-strong: #b04a53;         /* 앱 연인 색 #c95b63 을 흰 글자 대비 4.5:1 로 낮춘 값 */
+  --shadow-print: 0 1px 2px rgba(28, 26, 23, 0.08), 0 24px 48px -28px rgba(28, 26, 23, 0.45);
+
+  /* 글자 크기 — 첫 화면 제목만 크게, 장 제목은 한 단계 아래로 */
+  --fs-display: clamp(40px, 5.4vw, 76px);
+  --fs-h2: clamp(30px, 3.3vw, 46px);
+  --fs-h3: clamp(21px, 1.9vw, 26px);
+  --fs-body: clamp(16px, 1.2vw, 17px);
 }
 
 html,
 body {
   margin: 0;
-  background: #ffffff;
-  color: #1c1a17;
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--ink);
   font-family: var(--dinary-font-sans);
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -35,19 +66,35 @@ body {
 }
 
 a {
-  color: #1c1a17;
+  color: var(--ink);
   text-decoration: none;
 }
 a:hover {
-  color: #b4552d;
+  color: var(--brick);
 }
 ::selection {
-  background: #b4552d;
-  color: #fbfaf6;
+  background: var(--brick);
+  color: var(--card);
 }
 :focus-visible {
-  outline: 2px solid #b4552d;
+  /* 탭 단추들은 인라인 all: unset 을 쓰므로 !important 로 링을 되살립니다. */
+  outline: 2px solid var(--brick) !important;
   outline-offset: 3px;
+  transition: none;
+}
+a:active,
+button:active {
+  transform: translateY(1px);
+}
+[role="tab"]:active {
+  transform: none;
+}
+[role="tab"][aria-selected="false"]:hover {
+  border-left-color: var(--line) !important;
+}
+html {
+  caret-color: var(--brick);
+  scrollbar-color: var(--line) var(--page);
 }
 
 .sr-only {
@@ -72,8 +119,8 @@ a:hover {
   clip: auto;
   padding: 8px 16px;
   border-radius: 999px;
-  background: #1c1a17;
-  color: #fbfaf6;
+  background: var(--ink);
+  color: var(--card);
   font-size: 14px;
 }
 
@@ -90,15 +137,41 @@ a:hover {
   html, body { scroll-behavior: auto; }
 }
 
+/* 폰 목업 속 앱 화면의 색 — 앱 UI 를 그대로 다시 그린 값이라 이름 대신 값으로 부릅니다. */
+:root {
+  --app-000000: #000000;
+  --app-171614: #171614;
+  --app-2b2824: #2b2824;
+  --app-4f6b7a: #4f6b7a;
+  --app-6b2f35: #6b2f35;
+  --app-c95b63: #c95b63;
+  --app-cdbfae: #cdbfae;
+  --app-ddd6c9: #ddd6c9;
+  --app-ded8cb: #ded8cb;
+  --app-e08a63: #e08a63;
+  --app-e0c3b1: #e0c3b1;
+  --app-e4dfd3: #e4dfd3;
+  --app-e4dfd5: #e4dfd5;
+  --app-e6dfd2: #e6dfd2;
+  --app-eaa7ab: #eaa7ab;
+  --app-ecd2cd: #ecd2cd;
+  --app-ece6da: #ece6da;
+  --app-f0d5d4: #f0d5d4;
+  --app-f1ede4: #f1ede4;
+  --app-f3eee4: #f3eee4;
+  --app-f9f0e9: #f9f0e9;
+  --app-fbeeee: #fbeeee;
+}
+
 /* 마우스를 올렸을 때 — 디자인의 style-hover 값 */
-.hv-ink:hover { color: #1c1a17 !important; }
-.hv-brick:hover { color: #fbfaf6 !important; }
-.hv-brick-deep:hover { background: #8f4425 !important; }
-.hv-outline:hover { border-color: #1c1a17 !important; color: #1c1a17 !important; }
-.hv-ring:hover { border-color: #1c1a17 !important; }
-.hv-blush:hover { background: #f7ece5 !important; color: #1c1a17 !important; }
-.hv-link:hover { color: #b4552d !important; }
-.hv-keep:hover { color: #fbfaf6 !important; }
+.hv-ink:hover { color: var(--ink) !important; }
+.hv-brick:hover { color: var(--card) !important; }
+.hv-brick-deep:hover { background: var(--brick-deep) !important; }
+.hv-outline:hover { border-color: var(--ink) !important; color: var(--ink) !important; }
+.hv-ring:hover { border-color: var(--ink) !important; }
+.hv-blush:hover { background: var(--brick-soft) !important; color: var(--ink) !important; }
+.hv-link:hover { color: var(--brick) !important; }
+.hv-keep:hover { color: var(--card) !important; }
 
 /* 화면 너비에 따른 값(디자인 renderVals 의 w 분기)을 CSS 로 옮겼습니다 — 첫 화면부터 맞는 크기로 그려집니다. */
 :root {
@@ -117,7 +190,7 @@ a:hover {
   :root { --diary-h: 760px; --fan-x: 136px; --journal-dw: 0%; }
 }
 @media (min-width: 1024px) {
-  :root { --ph: 0.8; --ph-sm: 0.7; --hero-h: 680px; }
+  :root { --ph: 0.8; --ph-sm: 0.7; --hero-h: 640px; }
 }
 
 /* 휴대폰 마크업(Claude Design 「Dinary Website - Mobile」)의 폰 배율: (min(너비, 440) - 120) / 410 을 0.56~0.68 로 자른 값. 작은 폰은 그 72%. */
@@ -146,7 +219,7 @@ a:hover {
 /* 데스크톱 · 휴대폰 마크업 고르기(src/components/Landing.tsx 의 MOBILE_MAX 와 같은 720px).
    서버 렌더 첫 화면에서만 둘 다 그려지고, 마운트 뒤에는 하나만 남습니다. */
 @media (max-width: 719.98px) {
-  html, body { background: #e9e5dc; }
+  html, body { background: var(--paper); }
   .landing-desktop { display: none; }
 }
 @media (min-width: 720px) {
@@ -161,4 +234,12 @@ a:hover {
   opacity: 0.06;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* 워드마크: 로고 옆 DINARY 는 앱 브랜드 그대로 고정폭 글꼴에 자간을 넓혀 둡니다(라벨이 아니라 로고의 일부). */
+.wordmark {
+  font-family: var(--dinary-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  color: var(--ink);
 }
