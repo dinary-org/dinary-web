@@ -38,7 +38,6 @@ import MStory from "@/components/sections/mobile/Story";
 import MTogether from "@/components/sections/mobile/Together";
 import MWishlist from "@/components/sections/mobile/Wishlist";
 import MStickyBar from "@/components/sections/mobile/StickyBar";
-import { PhotoStrip } from "@/components/Motion";
 
 /** 이 폭(px) 미만이면 모바일 마크업. globals.css 의 .landing-* 미디어 쿼리와 같은 값입니다. */
 export const MOBILE_MAX = 720;
@@ -409,7 +408,6 @@ export default class Landing extends Component<Record<string, never>, State> {
         <main>
           <DHero v={v} />
           <DStory v={v} />
-          <PhotoStrip />
           <DCapture v={v} />
           <DMapSection v={v} />
           <DDiary v={v} />
@@ -436,7 +434,6 @@ export default class Landing extends Component<Record<string, never>, State> {
         <main>
           <MHero v={v} />
           <MStory v={v} />
-          <PhotoStrip />
           <MCapture v={v} />
           <MMapSection v={v} />
           <MDiary v={v} />
