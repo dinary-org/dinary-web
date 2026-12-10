@@ -9,8 +9,8 @@ export default function Labels({ v }: { v: MobileVals }) {
   <div style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 20px" }}>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: "40px", alignItems: "end" }}>
       <div>
-        <div style={{ display: "flex", alignItems: "center", gap: "16px", fontFamily: "var(--dinary-font-mono)", fontSize: "14px", letterSpacing: ".22em", color: "#1c1a17" }}><span>08</span></div>
-        <h2 id="labels-title" style={{ margin: "24px 0 0", fontFamily: "var(--site-serif)", fontWeight: "400", fontSize: "32px", lineHeight: "1.22", letterSpacing: "-.03em" }}>인증할 때마다 도장 하나,<br />쌓이면 라벨이 됩니다.</h2>
+        <div style={{ display: "flex", alignItems: "center", gap: "16px", fontFamily: "var(--dinary-font-mono)", fontSize: "14px", letterSpacing: ".04em", color: "#1c1a17" }}><span>08</span></div>
+        <h2 id="labels-title" style={{ margin: "24px 0 0", fontFamily: "var(--site-serif)", fontWeight: "400", fontSize: "32px", lineHeight: "1.22", letterSpacing: "-.01em" }}>인증할 때마다 도장 하나,<br />쌓이면 라벨이 됩니다.</h2>
       </div>
       <p style={{ margin: "0", maxWidth: "31em", fontSize: "15.5px", lineHeight: "1.9", color: "#6b665e" }}>인증한 기록 하나가 도장 하나. 열 칸을 채우면 뽑기권을 받고, 먹어 온 기록에 따라 열리는 라벨을 닉네임 옆에 달 수 있어요.</p>
     </div>

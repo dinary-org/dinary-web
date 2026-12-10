@@ -37,6 +37,8 @@ import MRecommend from "@/components/sections/mobile/Recommend";
 import MStory from "@/components/sections/mobile/Story";
 import MTogether from "@/components/sections/mobile/Together";
 import MWishlist from "@/components/sections/mobile/Wishlist";
+import MStickyBar from "@/components/sections/mobile/StickyBar";
+import { PhotoStrip } from "@/components/Motion";
 
 /** 이 폭(px) 미만이면 모바일 마크업. globals.css 의 .landing-* 미디어 쿼리와 같은 값입니다. */
 export const MOBILE_MAX = 720;
@@ -78,7 +80,15 @@ type State = {
   mapF: number;
   wishF: number;
   menu: boolean;
+  /** 지금 화면 가운데에 있는 장(위쪽 메뉴 강조용) */
+  active: string;
+  /** 마지막 장(설치)이 화면에 보이는지. 보이면 아래 고정 설치 막대를 내립니다. */
+  endIn: boolean;
 };
+
+/** 화면에 들어올 때 움직이는 장. 첫 화면 아래에 있는 장만 숨겼다가 보여 줍니다(스크립트가 없으면 처음부터 보임). */
+const MOTION_SEL = "main section[id]";
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** 휴대폰 마크업의 단계 칩(지도 · 위시 · 추천 · 모임) */
 const chip = (on: boolean, n: number, title: string, pick: () => void) => ({
@@ -91,7 +101,69 @@ const cssObj = (css: string) => Object.fromEntries(css.split(";").map((d) => d.s
 export default class Landing extends Component<Record<string, never>, State> {
   state: State = {
     w: 1280, y: 0, mounted: false, step: 0, coupleTab: "home", rec: "now", pickI: 0, stamps: 16, toast: "",
-    comm: "friends", mapF: 0, wishF: 0, menu: false,
+    comm: "friends", mapF: 0, wishF: 0, menu: false, active: "", endIn: false,
+  };
+  private io: IntersectionObserver | null = null;
+  private spy: IntersectionObserver | null = null;
+  private end: IntersectionObserver | null = null;
+  private raf = 0;
+  private auto: ReturnType<typeof setInterval> | null = null;
+  /** 사용자가 기록하기 단계를 직접 고르면 자동 넘김을 멈춥니다. */
+  private userStepped = false;
+
+  /** 장마다 화면에 들어오는 순간을 표시(data-in)하고, 위쪽 메뉴가 강조할 장을 추적합니다. 마크업(휴대폰 ↔ 데스크톱)이 바뀔 때마다 다시 겁니다. */
+  private arm = () => {
+    this.io?.disconnect();
+    this.spy?.disconnect();
+    this.end?.disconnect();
+    const secs = Array.from(document.querySelectorAll<HTMLElement>(MOTION_SEL));
+    if (!reducedMotion()) {
+      this.io = new IntersectionObserver(
+        (es) => es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          (e.target as HTMLElement).dataset.in = "1";
+          this.io?.unobserve(e.target);
+        }),
+        { rootMargin: "0px 0px -18% 0px" },
+      );
+      for (const el of secs) {
+        if (el.dataset.in === "1") continue;
+        if (el.getBoundingClientRect().top > window.innerHeight * 0.82) {
+          el.dataset.in = "0";
+          this.io.observe(el);
+        } else el.dataset.in = "1";
+      }
+    }
+    this.spy = new IntersectionObserver(
+      (es) => es.forEach((e) => {
+        const id = (e.target as HTMLElement).id;
+        if (e.isIntersecting) this.setState({ active: id });
+      }),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    secs.forEach((el) => this.spy?.observe(el));
+    const start = document.getElementById("start");
+    if (start) {
+      // 설치 장은 조금만 보여도 막대를 내립니다.
+      this.end = new IntersectionObserver(([e]) => this.setState({ endIn: e.isIntersecting }));
+      this.end.observe(start);
+    }
+  };
+
+  /** 스크롤 위치를 CSS 변수로(히어로 폰 시차 · 위쪽 읽기 막대). 다시 그리지 않고 변수만 바꿉니다. */
+  private paint = () => {
+    this.raf = 0;
+    const de = document.documentElement;
+    const y = window.scrollY;
+    const max = Math.max(1, de.scrollHeight - window.innerHeight);
+    de.style.setProperty("--sy", String(Math.min(y, 1400)));
+    de.style.setProperty("--read", (y / max).toFixed(4));
+  };
+
+  /** 기록하기 장이 보이는 동안 단계를 4.2초마다 넘깁니다. 직접 고르면 멈춥니다. */
+  private tickCapture = () => {
+    if (this.userStepped || this.state.active !== "capture" || document.hidden) return;
+    this.setState((st) => ({ step: (st.step + 1) % 4 }));
   };
   private sx: number | null = null;
   private sy = 0;
@@ -100,21 +172,31 @@ export default class Landing extends Component<Record<string, never>, State> {
   private onScroll = () => {
     const y = window.scrollY;
     if ((y > 24) !== (this.state.y > 24) || (y > 700) !== (this.state.y > 700)) this.setState({ y });
+    if (!this.raf) this.raf = requestAnimationFrame(this.paint);
   };
 
   componentDidMount() {
     this.setState({ w: window.innerWidth, y: window.scrollY, mounted: true });
     window.addEventListener("resize", this.onResize);
     window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.paint();
+    if (!reducedMotion()) this.auto = setInterval(this.tickCapture, 4200);
   }
 
   componentWillUnmount() {
     window.removeEventListener("resize", this.onResize);
     window.removeEventListener("scroll", this.onScroll);
+    this.io?.disconnect();
+    this.spy?.disconnect();
+    this.end?.disconnect();
+    if (this.auto) clearInterval(this.auto);
+    cancelAnimationFrame(this.raf);
   }
 
   componentDidUpdate(_: unknown, prev: State) {
     if (prev.menu !== this.state.menu) document.documentElement.style.overflow = this.state.menu ? "hidden" : "";
+    const mob = (st: State) => st.mounted && st.w < MOBILE_MAX;
+    if (prev.mounted !== this.state.mounted || mob(prev) !== mob(this.state)) this.arm();
   }
 
   stamp = () => {
@@ -123,7 +205,10 @@ export default class Landing extends Component<Record<string, never>, State> {
     this.setState({ stamps: n, toast });
   };
 
-  go = (n: number) => this.setState({ step: (n + 4) % 4 });
+  go = (n: number) => {
+    this.userStepped = true;
+    this.setState({ step: (n + 4) % 4 });
+  };
 
   recVals() {
     const { rec, pickI } = this.state;
@@ -213,7 +298,7 @@ export default class Landing extends Component<Record<string, never>, State> {
       androidStoreUrl: storeLinks.android,
       navBg: y > 24 ? "rgba(255,255,255,.9)" : "transparent",
       navBorder: y > 24 ? "rgba(228,230,234,.9)" : "transparent",
-      sections: SECTIONS.map(([id, label]) => ({ href: "#" + id, label })),
+      sections: SECTIONS.map(([id, label]) => ({ href: "#" + id, label, current: this.state.active === id })),
       footSections: FOOT.map(([id, label]) => ({ href: "#" + id, label })),
       ...this.recVals(),
       ...this.labelVals(),
@@ -286,7 +371,7 @@ export default class Landing extends Component<Record<string, never>, State> {
       closeMenu: () => this.setState({ menu: false }),
       navBg: menu ? "#ffffff" : v.navBg,
       navBorder: menu ? "#e4e6ea" : v.navBorder,
-      showBar: y > 700 && !menu,
+      showBar: y > 700 && !menu && !this.state.endIn,
       menuLinks: FOOT.map(([id, label], i) => ({ href: "#" + id, label, n: "0" + (i + 1) })),
       swipeStart: (e: TouchEvent) => {
         this.sx = e.touches[0].clientX;
@@ -324,6 +409,7 @@ export default class Landing extends Component<Record<string, never>, State> {
         <main>
           <DHero v={v} />
           <DStory v={v} />
+          <PhotoStrip />
           <DCapture v={v} />
           <DMapSection v={v} />
           <DDiary v={v} />
@@ -350,6 +436,7 @@ export default class Landing extends Component<Record<string, never>, State> {
         <main>
           <MHero v={v} />
           <MStory v={v} />
+          <PhotoStrip />
           <MCapture v={v} />
           <MMapSection v={v} />
           <MDiary v={v} />
@@ -361,6 +448,7 @@ export default class Landing extends Component<Record<string, never>, State> {
           <MClosing v={v} />
         </main>
         <MFooter v={v} />
+        <MStickyBar v={v} />
       </div>
     );
   }
