@@ -41,3 +41,12 @@ export function Count({ to, ms = 1200 }: { to: number; ms?: number }) {
   }, [to, ms]);
   return <span ref={ref} className="count">{n}</span>;
 }
+
+/**
+ * 자동 재생 타이머 선. 선이 다 차면(animationend) 다음 기능으로 넘어갑니다.
+ * 탭 목록에 마우스를 올리면 CSS 로 멈추고, 움직임 줄이기면 그리지 않아 자동 재생도 일어나지 않습니다.
+ */
+export function AutoBar({ on, ms, onDone }: { on: boolean; ms: number; onDone: () => void }) {
+  if (!on) return null;
+  return <span className="autobar" aria-hidden="true" style={{ animationDuration: `${ms}ms` }} onAnimationEnd={onDone} />;
+}

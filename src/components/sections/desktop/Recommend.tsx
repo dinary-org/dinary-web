@@ -1,6 +1,7 @@
 // Claude Design 「DINARY Website」에서 옮긴 마크업입니다. 앞으로는 이 파일을 직접 고칩니다.
 import { Fragment } from "react";
 import TabBar from "@/components/TabBar";
+import { AutoBar } from "@/components/Motion";
 import type { DesktopVals } from "@/components/Landing";
 
 export default function Recommend({ v }: { v: DesktopVals }) {
@@ -14,13 +15,13 @@ export default function Recommend({ v }: { v: DesktopVals }) {
       <p style={{ margin: "28px 0 0", maxWidth: "31em", fontSize: "clamp(15.5px,1.3vw,16.5px)", lineHeight: "1.9", color: "#6b665e" }}>지금 있는 곳과 시간, 그동안 남긴 기록에 담긴 입맛과 취향까지 살펴서, 지금 나에게 딱 맞는 곳을 골라 드려요.</p>
       <div role="tablist" aria-label="추천 방식" style={{ marginTop: "40px", display: "flex", flexDirection: "column", gap: "6px" }}>
         {v.recModes.map((m, mIdx) => (<Fragment key={mIdx}>
-          <button type="button" role="tab" aria-selected={m.active} onClick={m.pick} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", display: "flex", gap: "18px", alignItems: "flex-start", padding: "18px 20px", borderRadius: "20px", background: m.bg, border: `1px solid ${m.border}`, transition: "all .3s" }}>
+          <button type="button" role="tab" className="tab-auto" aria-selected={m.active} onClick={m.pick} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", display: "flex", gap: "18px", alignItems: "flex-start", padding: "18px 20px", borderRadius: "20px", background: m.bg, border: `1px solid ${m.border}`, transition: "all .3s" }}>
             <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "12px", color: m.numColor, paddingTop: "4px" }}>0{m.n}</span>
             <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
               <span style={{ fontFamily: "var(--site-serif)", fontSize: "20px", color: "#1c1a17" }}>{m.label}</span>
               <span style={{ fontSize: "14px", lineHeight: "1.75", color: "#6b665e" }}>{m.body}</span>
             </span>
-          </button>
+          <AutoBar on={m.active && v.autoRec} ms={v.recMs} onDone={v.nextRec} /></button>
         </Fragment>))}
       </div>
     </div>
@@ -50,16 +51,16 @@ export default function Recommend({ v }: { v: DesktopVals }) {
                 <div style={{ position: "relative", overflow: "hidden", borderBottom: "1px solid #e2ddd2" }}>
                   <img src="/map/rec-full.jpg" alt="" style={{ width: "100%", height: "auto", display: "block" }} loading="lazy" decoding="async" />
                   {v.recPins.map((q, qIdx) => (<Fragment key={qIdx}>
-                    <span style={{ position: "absolute", left: q.x, top: q.y, transform: "translate(-50%,-50%)", width: q.size, height: q.size, boxSizing: "border-box", borderRadius: "50%", border: "1.5px solid #b4552d", background: q.bg, color: q.fg, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--dinary-font-mono)", fontSize: "12px", boxShadow: "0 3px 8px rgba(28,26,23,.15)", transition: "all .3s" }}>{q.n}</span>
+                    <span className="rec-pin" style={{ position: "absolute", left: q.x, top: q.y, transform: "translate(-50%,-50%)", width: q.size, height: q.size, boxSizing: "border-box", borderRadius: "50%", border: "1.5px solid #b4552d", background: q.bg, color: q.fg, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--dinary-font-mono)", fontSize: "12px", boxShadow: "0 3px 8px rgba(28,26,23,.15)", transition: "all .3s" }}>{q.n}</span>
                   </Fragment>))}
-                  <span style={{ position: "absolute", left: v.pick.tx, top: v.pick.ty, transform: "translate(-50%,-100%)", whiteSpace: "nowrap", padding: "6px 11px", borderRadius: "12px", background: "#1c1a17", color: "#fbfaf6", fontSize: "12px", fontFamily: "var(--dinary-font-sans-bd)", fontWeight: "700", transition: "all .3s" }}>{v.pick.name}</span>
+                  <span className="rec-flag" style={{ position: "absolute", left: v.pick.tx, top: v.pick.ty, transform: "translate(-50%,-100%)", whiteSpace: "nowrap", padding: "6px 11px", borderRadius: "12px", background: "#1c1a17", color: "#fbfaf6", fontSize: "12px", fontFamily: "var(--dinary-font-sans-bd)", fontWeight: "700", transition: "all .3s" }}>{v.pick.name}</span>
                   
                   
                 </div>
                 <div style={{ padding: "16px 18px 16px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                     <span style={{ flex: "none", width: "22px", height: "22px", borderRadius: "11px", background: "#b4552d", color: "#fbfaf6", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--dinary-font-mono)", fontSize: "11px" }}>{v.pick.idx}</span>
-                    <span style={{ flex: "1", minWidth: "0", fontFamily: "var(--site-serif)", fontSize: "22px", color: "#1c1a17", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.pick.name}</span>
+                    <span key={v.pick.name} className="slot-in" style={{ flex: "1", minWidth: "0", fontFamily: "var(--site-serif)", fontSize: "22px", color: "#1c1a17", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.pick.name}</span>
                     <span style={{ flex: "none", height: "36px", padding: "0 15px", borderRadius: "18px", background: "#b4552d", color: "#fbfaf6", display: "flex", alignItems: "center", fontSize: "13px" }}>여기로 갈게요</span>
                   </div>
                   <div style={{ marginTop: "8px", fontSize: "12.5px", color: "#6b665e" }}>{v.pick.meta}</div>

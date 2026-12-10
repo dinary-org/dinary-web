@@ -1,4 +1,5 @@
 // Claude Design 「Dinary Website - Mobile」에서 옮긴 마크업입니다. 앞으로는 이 파일을 직접 고칩니다.
+import { AutoBar } from "@/components/Motion";
 import type { MobileVals } from "@/components/Landing";
 
 export default function Community({ v }: { v: MobileVals }) {
@@ -40,7 +41,7 @@ export default function Community({ v }: { v: MobileVals }) {
               <div style={{ position: "absolute", left: "50%", top: "2.6cqw", width: "31cqw", height: "8.6cqw", transform: "translateX(-50%)", borderRadius: "5cqw", background: "#000", zIndex: "41" }} />
               <div style={{ position: "absolute", left: "50%", bottom: "2.3cqw", width: "35cqw", height: "1.3cqw", transform: "translateX(-50%)", borderRadius: "1cqw", background: "#1c1a17", zIndex: "41" }} />
               {" "}
-              <img key={v.shot.src} className="swap-in" src={v.shot.src} alt={v.shot.alt} style={{ position: "absolute", left: "0", top: "12.05cqw", width: "100%", height: "auto", display: "block" }} loading="lazy" decoding="async" />
+              {v.prevShot && <img key={"prev-" + v.prevShot} aria-hidden="true" alt="" className="swap-feed" data-s="prev" src={v.prevShot} style={{ position: "absolute", left: "0", top: "12.05cqw", width: "100%", height: "auto", display: "block" }} />}<img key={v.shot.src} data-s="on" className="swap-feed" src={v.shot.src} alt={v.shot.alt} style={{ position: "absolute", left: "0", top: "12.05cqw", width: "100%", height: "auto", display: "block" }} loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
@@ -56,7 +57,7 @@ export default function Community({ v }: { v: MobileVals }) {
             {v.meetChips.map((c, cI) => (
               <button key={cI} type="button" role="tab" aria-selected={c.active} onClick={c.pick} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", minWidth: "0", minHeight: "44px", display: "flex", flexDirection: "column", gap: "9px", padding: "0 0 4px", textAlign: "left" }}>
                 <span style={{ position: "relative", display: "block", height: "2px", borderRadius: "2px", background: "#e4dfd5", overflow: "hidden" }}>
-                  <span style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: c.fill, background: "#b4552d", transition: "width .5s cubic-bezier(.2,.7,.2,1)" }} />
+                  <span style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: c.fill, background: "#b4552d", transition: "width .5s cubic-bezier(.2,.7,.2,1)" }} /><AutoBar on={c.run} ms={c.ms} onDone={c.done} />
                 </span>
                 <span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".04em", color: c.num, transition: "color .3s" }}>0{c.n}</span>
                 <span style={{ fontFamily: "var(--site-serif)", fontSize: "14.5px", lineHeight: "1.35", color: c.fg, wordBreak: "keep-all", textWrap: "balance", transition: "color .3s" }}>{c.title}</span>

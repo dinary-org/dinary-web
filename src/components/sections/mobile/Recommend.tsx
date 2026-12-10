@@ -1,6 +1,7 @@
 // Claude Design 「Dinary Website - Mobile」에서 옮긴 마크업입니다. 앞으로는 이 파일을 직접 고칩니다.
 import { Fragment } from "react";
 import TabBar from "@/components/TabBar";
+import { AutoBar } from "@/components/Motion";
 import type { MobileVals } from "@/components/Landing";
 
 export default function Recommend({ v }: { v: MobileVals }) {
@@ -40,16 +41,16 @@ export default function Recommend({ v }: { v: MobileVals }) {
                 <div style={{ position: "relative", overflow: "hidden", borderBottom: "1px solid #e2ddd2" }}>
                   <img src="/map/rec-full.jpg" alt="" style={{ width: "100%", height: "auto", display: "block" }} loading="lazy" decoding="async" />
                   {v.recPins.map((q, qIdx) => (<Fragment key={qIdx}>
-                    <span style={{ position: "absolute", left: q.x, top: q.y, transform: "translate(-50%,-50%)", width: q.size, height: q.size, boxSizing: "border-box", borderRadius: "50%", border: "1.5px solid #b4552d", background: q.bg, color: q.fg, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--dinary-font-mono)", fontSize: "12px", boxShadow: "0 3px 8px rgba(28,26,23,.15)", transition: "all .3s" }}>{q.n}</span>
+                    <span className="rec-pin" style={{ position: "absolute", left: q.x, top: q.y, transform: "translate(-50%,-50%)", width: q.size, height: q.size, boxSizing: "border-box", borderRadius: "50%", border: "1.5px solid #b4552d", background: q.bg, color: q.fg, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--dinary-font-mono)", fontSize: "12px", boxShadow: "0 3px 8px rgba(28,26,23,.15)", transition: "all .3s" }}>{q.n}</span>
                   </Fragment>))}
-                  <span style={{ position: "absolute", left: v.pick.tx, top: v.pick.ty, transform: "translate(-50%,-100%)", whiteSpace: "nowrap", padding: "6px 11px", borderRadius: "12px", background: "#1c1a17", color: "#fbfaf6", fontSize: "12px", fontFamily: "var(--dinary-font-sans-bd)", fontWeight: "700", transition: "all .3s" }}>{v.pick.name}</span>
+                  <span className="rec-flag" style={{ position: "absolute", left: v.pick.tx, top: v.pick.ty, transform: "translate(-50%,-100%)", whiteSpace: "nowrap", padding: "6px 11px", borderRadius: "12px", background: "#1c1a17", color: "#fbfaf6", fontSize: "12px", fontFamily: "var(--dinary-font-sans-bd)", fontWeight: "700", transition: "all .3s" }}>{v.pick.name}</span>
                   
                   
                 </div>
                 <div style={{ padding: "16px 18px 16px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                     <span style={{ flex: "none", width: "22px", height: "22px", borderRadius: "11px", background: "#b4552d", color: "#fbfaf6", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--dinary-font-mono)", fontSize: "11px" }}>{v.pick.idx}</span>
-                    <span style={{ flex: "1", minWidth: "0", fontFamily: "var(--site-serif)", fontSize: "22px", color: "#1c1a17", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.pick.name}</span>
+                    <span key={v.pick.name} className="slot-in" style={{ flex: "1", minWidth: "0", fontFamily: "var(--site-serif)", fontSize: "22px", color: "#1c1a17", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.pick.name}</span>
                     <span style={{ flex: "none", height: "36px", padding: "0 15px", borderRadius: "18px", background: "#b4552d", color: "#fbfaf6", display: "flex", alignItems: "center", fontSize: "13px" }}>여기로 갈게요</span>
                   </div>
                   <div style={{ marginTop: "8px", fontSize: "12.5px", color: "#6b665e" }}>{v.pick.meta}</div>
@@ -119,7 +120,7 @@ export default function Recommend({ v }: { v: MobileVals }) {
   <div style={{ order: "3", marginTop: "-24px" }}>
       <div role="tablist" aria-label="추천 방식" style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "14px" }}>
         {v.recChips.map((c, cIdx) => (<Fragment key={cIdx}>
-          <button type="button" role="tab" aria-selected={c.active} onClick={c.pick} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", minWidth: "0", minHeight: "44px", display: "flex", flexDirection: "column", gap: "9px", padding: "0 0 4px", textAlign: "left" }}><span style={{ position: "relative", display: "block", height: "2px", borderRadius: "2px", background: "#e4dfd5", overflow: "hidden" }}><span style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: c.fill, background: "#b4552d", transition: "width .5s cubic-bezier(.2,.7,.2,1)" }}></span></span><span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".04em", color: c.num, transition: "color .3s" }}>0{c.n}</span><span style={{ fontFamily: "var(--site-serif)", fontSize: "14.5px", lineHeight: "1.35", color: c.fg, wordBreak: "keep-all", textWrap: "balance", transition: "color .3s" }}>{c.title}</span></button>
+          <button type="button" role="tab" aria-selected={c.active} onClick={c.pick} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", minWidth: "0", minHeight: "44px", display: "flex", flexDirection: "column", gap: "9px", padding: "0 0 4px", textAlign: "left" }}><span style={{ position: "relative", display: "block", height: "2px", borderRadius: "2px", background: "#e4dfd5", overflow: "hidden" }}><span style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: c.fill, background: "#b4552d", transition: "width .5s cubic-bezier(.2,.7,.2,1)" }}></span><AutoBar on={c.run} ms={c.ms} onDone={c.done} /></span><span style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".04em", color: c.num, transition: "color .3s" }}>0{c.n}</span><span style={{ fontFamily: "var(--site-serif)", fontSize: "14.5px", lineHeight: "1.35", color: c.fg, wordBreak: "keep-all", textWrap: "balance", transition: "color .3s" }}>{c.title}</span></button>
         </Fragment>))}
       </div>
       <p aria-live="polite" style={{ margin: "18px 0 0", minHeight: "52px", fontSize: "14.5px", lineHeight: "1.75", color: "#6b665e", textWrap: "pretty" }}>{v.recBody}</p>
