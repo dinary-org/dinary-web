@@ -7,13 +7,13 @@ export default function Capture({ v }: { v: MobileVals }) {
 <>
 <section id="capture" aria-labelledby="capture-title" onTouchStart={v.swipeStart} onTouchEnd={v.swipeEnd} style={{ padding: "40px 0 24px" }}>
   <div style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 20px" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: "16px", fontFamily: "var(--dinary-font-mono)", fontSize: "14px", letterSpacing: ".22em", color: "#1c1a17" }}><span>01</span></div>
-    <h2 id="capture-title" style={{ margin: "24px 0 0", fontFamily: "var(--site-serif)", fontWeight: "400", fontSize: "32px", lineHeight: "1.22", letterSpacing: "-.03em" }}>셔터 한 번이면,<br />한 끼가 일기가 됩니다.</h2>
+    <div style={{ display: "flex", alignItems: "center", gap: "16px", fontFamily: "var(--dinary-font-mono)", fontSize: "14px", letterSpacing: ".04em", color: "#1c1a17" }}><span>01</span></div>
+    <h2 id="capture-title" style={{ margin: "24px 0 0", fontFamily: "var(--site-serif)", fontWeight: "400", fontSize: "32px", lineHeight: "1.22", letterSpacing: "-.01em" }}>셔터 한 번이면,<br />한 끼가 일기가 됩니다.</h2>
 
     <div style={{ marginTop: "36px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,440px),1fr))", gap: "16px", alignItems: "center" }}>
       <div style={{ order: "2" }}>
         <div aria-live="polite">
-          <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}><span style={{ flex: "none", fontFamily: "var(--dinary-font-mono)", fontSize: "26px", lineHeight: "1", color: "#b4552d", letterSpacing: "-.04em" }}>{v.step.no}</span><h3 style={{ margin: "0", fontFamily: "var(--site-serif)", fontWeight: "400", fontSize: "21px", lineHeight: "1.4" }}>{v.step.title}</h3></div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}><span style={{ flex: "none", fontFamily: "var(--dinary-font-mono)", fontSize: "26px", lineHeight: "1", color: "#b4552d", letterSpacing: "-.01em" }}>{v.step.no}</span><h3 style={{ margin: "0", fontFamily: "var(--site-serif)", fontWeight: "400", fontSize: "21px", lineHeight: "1.4" }}>{v.step.title}</h3></div>
           <p style={{ margin: "12px 0 0", maxWidth: "28em", fontSize: "14.5px", lineHeight: "1.85", color: "#6b665e" }}>{v.step.body}</p>
           {v.step.hasNote && (<><p style={{ margin: "18px 0 0", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#b4552d" }}><span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#b4552d", flex: "none" }}></span>{v.step.note}<svg aria-label="방문 인증 마크" width="17" height="17" viewBox="0 0 100 100" style={{ flex: "none" }}><polygon points="50,0 60.6,10.4 75,6.7 79,21 93.3,25 89.6,39.4 100,50 89.6,60.6 93.3,75 79,79 75,93.3 60.6,89.6 50,100 39.4,89.6 25,93.3 21,79 6.7,75 10.4,60.6 0,50 10.4,39.4 6.7,25 21,21 25,6.7 39.4,10.4" fill="#b4552d"></polygon><path d="M30 52l14 14 27-30" stroke="#fbfaf6" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" fill="none"></path></svg></p></>)}
           
@@ -25,7 +25,7 @@ export default function Capture({ v }: { v: MobileVals }) {
         <button type="button" onClick={v.nextStep} aria-label="다음 단계" style={{ all: "unset", position: "absolute", right: "0", top: "50%", transform: "translateY(-50%)", zIndex: "1", boxSizing: "border-box", cursor: "pointer", width: "44px", height: "44px", borderRadius: "50%", background: "#1c1a17", display: "flex", alignItems: "center", justifyContent: "center", color: "#fbfaf6" }}>→</button>
         <div style={{ position: "relative", width: v.ph.w, height: v.ph.h }}>
           <div style={{ position: "absolute", top: "0", left: "0", width: "410px", height: "864px", transform: v.ph.t, transformOrigin: "top left", background: "#1c1a17", borderRadius: "58px", padding: "10px", boxSizing: "border-box", boxShadow: "0 50px 90px -40px rgba(28,26,23,.6)" }}>
-            <div style={{ width: "390px", height: "844px", borderRadius: "48px", overflow: "hidden", background: "#f6f3ec", position: "relative", containerType: "inline-size" }}>
+            <div className="app-ui" style={{ width: "390px", height: "844px", borderRadius: "48px", overflow: "hidden", background: "#f6f3ec", position: "relative", containerType: "inline-size" }}>
               {v.isStep3 && (<><div style={{ position: "absolute", inset: "0", background: "#f6f3ec", overflow: "hidden" }}>
                 <div style={{ position: "relative", height: "300px" }}><img src="/img/sushi-plate.jpg" alt="하늘초밥 모둠 초밥" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} loading="lazy" decoding="async" />
                   <div style={{ position: "absolute", left: "16px", top: "44px" }}><div style={{ width: "44px", height: "44px", flex: "none", boxSizing: "border-box", borderRadius: "22px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 14px rgba(28,26,23,.08)", border: "none", background: "rgba(251,250,246,.92)" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></div></div>

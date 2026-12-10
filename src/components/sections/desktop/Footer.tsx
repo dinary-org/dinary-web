@@ -14,20 +14,20 @@ export default function Footer({ v }: { v: DesktopVals }) {
         <p style={{ margin: "24px 0 0", maxWidth: "14em", fontFamily: "var(--site-serif)", fontSize: "22px", lineHeight: "1.5" }}>먹은 순간이, 우리의 이야기가 되도록.</p>
       </div>
       <nav aria-label="사이트 안내">
-        <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".24em", color: "#8a8377" }}>DINARY</div>
+        <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".04em", color: "#8a8377" }}>DINARY</div>
         <ul style={{ listStyle: "none", margin: "20px 0 0", padding: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
           {v.footSections.map((s, sIdx) => (<Fragment key={sIdx}><li><a href={s.href} style={{ fontSize: "14.5px", color: "#6b665e" }} className="hv-link">{s.label}</a></li></Fragment>))}
         </ul>
       </nav>
       <div>
-        <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".24em", color: "#8a8377" }}>다운로드</div>
+        <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".04em", color: "#8a8377" }}>다운로드</div>
         <ul style={{ listStyle: "none", margin: "20px 0 0", padding: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
           <li><a href={v.iosStoreUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "14.5px", color: "#6b665e" }} className="hv-link">iOS 다운로드</a></li>
           <li><a href={v.androidStoreUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "14.5px", color: "#6b665e" }} className="hv-link">Android 다운로드</a></li>
         </ul>
       </div>
       <div>
-        <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".24em", color: "#8a8377" }}>안내</div>
+        <div style={{ fontFamily: "var(--dinary-font-mono)", fontSize: "10.5px", letterSpacing: ".04em", color: "#8a8377" }}>안내</div>
         <ul style={{ listStyle: "none", margin: "20px 0 0", padding: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
           <li><a href={site.privacyUrl} style={{ fontSize: "14.5px", color: "#6b665e" }} className="hv-link">개인정보 처리방침</a></li>
           <li><a href={site.termsUrl} style={{ fontSize: "14.5px", color: "#6b665e" }} className="hv-link">이용약관</a></li>

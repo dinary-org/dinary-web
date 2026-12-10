@@ -1,14 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import { Gowun_Batang, JetBrains_Mono, Noto_Sans_KR } from "next/font/google";
+import { Gowun_Batang, JetBrains_Mono, Jua, Noto_Sans_KR } from "next/font/google";
 import { site } from "@/lib/site";
+// 본문 · 라벨 글꼴: Pretendard(가변, 쓰는 글자만 내려받는 동적 서브셋). SIL OFL.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
-// 앱 src/theme 의 F 와 같은 글꼴: 제목 고운바탕 Bold · 본문 Noto Sans KR · 라벨 JetBrains Mono
-const gowunBatang = Gowun_Batang({ weight: "700", subsets: ["latin"], variable: "--font-gowun-batang", display: "swap" });
-const noto = Noto_Sans_KR({ weight: ["400", "500", "700"], subsets: ["latin"], variable: "--font-noto", display: "swap" });
-const jetbrains = JetBrains_Mono({ weight: "400", subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+// 제목 글꼴: 배달의민족 주아체(Jua). 제목에만 씁니다. SIL OFL.
+const jua = Jua({ weight: "400", subsets: ["latin"], variable: "--font-jua", display: "swap", preload: false });
+// 폰 목업 속 앱 화면은 앱(src/theme 의 F)과 같은 원래 글꼴: 제목 고운바탕 Bold · 본문 Noto Sans KR · 라벨 JetBrains Mono. globals.css 의 .app-ui 에서만 씁니다.
+const gowunBatang = Gowun_Batang({ weight: "700", subsets: ["latin"], variable: "--font-gowun-batang", display: "swap", preload: false });
+const noto = Noto_Sans_KR({ weight: ["400", "500", "700"], subsets: ["latin"], variable: "--font-noto", display: "swap", preload: false });
+const jetbrains = JetBrains_Mono({ weight: "400", subsets: ["latin"], variable: "--font-jetbrains", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -53,7 +57,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${gowunBatang.variable} ${noto.variable} ${jetbrains.variable}`}>
+    <html lang="ko" className={`${jua.variable} ${gowunBatang.variable} ${noto.variable} ${jetbrains.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
