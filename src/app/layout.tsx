@@ -37,7 +37,10 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
   verification: {
     ...(site.googleVerification ? { google: site.googleVerification } : {}),
-    ...(site.naverVerification ? { other: { "naver-site-verification": site.naverVerification } } : {}),
+    other: {
+      ...(site.naverVerification ? { "naver-site-verification": site.naverVerification } : {}),
+      "facebook-domain-verification": "eppa9cugdnpmbahjarn5jxlzf22z33",
+    },
   },
 };
 
