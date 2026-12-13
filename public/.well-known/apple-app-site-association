@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["PP7LJU6WHR.app.dinary"],
+        "components": [
+          { "/": "/invite" },
+          { "/": "/invite/" },
+          { "/": "/meetup" },
+          { "/": "/meetup/" }
+        ]
+      }
+    ]
+  }
+}
