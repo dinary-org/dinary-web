@@ -21,6 +21,16 @@ const nextConfig: NextConfig = {
       { source: "/beta", destination: storeLinks.android, permanent: true },
     ];
   },
+  // 초대 링크를 앱으로 바로 여는 확인 파일(Universal Links). 확장자가 없어 JSON 이라고 직접 알려 줍니다.
+  // Android 용 assetlinks.json 은 Google Play 의 앱 서명 키 지문을 씁니다(업로드 키 아님).
+  async headers() {
+    return [
+      {
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+    ];
+  },
   async rewrites() {
     return [
       // 개인정보 처리방침 · 이용약관 · 계정 삭제 안내. dinary-app 의 site/ 페이지를 옮겨 온 정적 HTML 입니다.
