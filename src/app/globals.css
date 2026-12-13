@@ -80,10 +80,6 @@ a:hover {
   font-size: 14px;
 }
 
-@keyframes marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
@@ -97,11 +93,8 @@ a:hover {
 .hv-ink:hover { color: #1c1a17 !important; }
 .hv-brick:hover { color: #fbfaf6 !important; }
 .hv-brick-deep:hover { background: #8f4425 !important; }
-.hv-outline:hover { border-color: #1c1a17 !important; color: #1c1a17 !important; }
 .hv-ring:hover { border-color: #1c1a17 !important; }
-.hv-blush:hover { background: #f7ece5 !important; color: #1c1a17 !important; }
 .hv-link:hover { color: #b4552d !important; }
-.hv-keep:hover { color: #fbfaf6 !important; }
 
 /* 화면 너비에 따른 값(디자인 renderVals 의 w 분기)을 CSS 로 옮겼습니다 — 첫 화면부터 맞는 크기로 그려집니다. */
 :root {
@@ -110,14 +103,13 @@ a:hover {
   --hero-h: 520px;
   --diary-h: 620px;
   --share-dx: 44px;  /* 계절 카드 간격 */
-  --fan-x: 92px;     /* 마지막 장 사진 부채 간격 */
   --journal-dw: 8%;  /* 캘린더 둘레 사진 너비 보정 */
 }
 @media (min-width: 640px) {
   :root { --ph: 0.72; --ph-sm: 0.64; --hero-h: 600px; --share-dx: 74px; }
 }
 @media (min-width: 768px) {
-  :root { --diary-h: 760px; --fan-x: 136px; --journal-dw: 0%; }
+  :root { --diary-h: 760px; --journal-dw: 0%; }
 }
 @media (min-width: 1024px) {
   :root { --ph: 0.8; --ph-sm: 0.7; --hero-h: 680px; }
@@ -273,8 +265,6 @@ section[data-in="0"] .story-shot { clip-path: inset(100% 0 0 0); translate: 0 40
 /* 지도: 뒤 원이 퍼지고, 바꾼 화면은 살짝 떠오르며 바뀜 */
 .map-disc { transition: scale 1.2s var(--ease-out), opacity 1.2s var(--ease-out); }
 section[data-in="0"] .map-disc { scale: .4; opacity: 0; }
-.swap-in { animation: swapIn .55s var(--ease-out) both; }
-@keyframes swapIn { from { opacity: 0; translate: 0 10px; filter: blur(4px); } to { opacity: 1; translate: 0 0; filter: none; } }
 
 /* 캘린더: 둘레 사진이 하나씩 놓이고, 날짜 칸에 기록이 주마다 차례로 붙음 */
 .journal { transition: opacity .8s var(--ease-out), translate .9s var(--ease-out), scale .9s var(--ease-out); }

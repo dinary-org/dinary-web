@@ -8,7 +8,7 @@
 import { Component, type CSSProperties, type TouchEvent } from "react";
 import { storeLinks } from "@/lib/site";
 import {
-  ANNIV, BOWL_NEEDS, CAL, DOW, FAN, FOOT, JOURNAL, MAP_F, P, PICKS, PIN_C, POINTS,
+  ANNIV, BOWL_NEEDS, CAL, DOW, FOOT, JOURNAL, MAP_F, P, PICKS, PIN_C, POINTS,
   REC_MODES, REVISITS, SECTIONS, SHARE, SOCIAL, STEPS, WISH_F, type SocialId,
 } from "@/lib/content";
 import DCapture from "@/components/sections/desktop/Capture";
@@ -317,7 +317,7 @@ export default class Landing extends Component<Record<string, never>, State> {
     const filled = n % 10;
     return {
       board: {
-        no: Math.floor(n / 10) + 1, filled, bowls: n, tickets: Math.floor(n / 10), toast: this.state.toast,
+        no: Math.floor(n / 10) + 1, filled, bowls: n, toast: this.state.toast,
         track: BOWL_NEEDS.map((need, i) => {
           const on = n >= need;
           const cur = on && (i === BOWL_NEEDS.length - 1 || n < BOWL_NEEDS[i + 1]);
@@ -361,7 +361,7 @@ export default class Landing extends Component<Record<string, never>, State> {
     };
   }
 
-  /** 지도(mf · mapIs) · 위시(wf · wishIs) 장의 기능 세 개 */
+  /** 지도(mf) · 위시(wf) 장의 기능 세 개 */
   featureVals(key: "map" | "wish") {
     const cur = key === "map" ? this.state.mapF : this.state.wishF;
     const pick = (i: number) => () => {
@@ -373,7 +373,7 @@ export default class Landing extends Component<Record<string, never>, State> {
       const on = cur === i;
       return { active: on, bg: on ? "#fbfaf6" : "transparent", border: on ? "#d8d3c8" : "transparent", num: on ? "#b4552d" : "#8a8377", pick: pick(i) };
     };
-    return { f: [f(0), f(1), f(2)] as const, is: [cur === 0, cur === 1, cur === 2] as const, pick };
+    return { f: [f(0), f(1), f(2)] as const, pick };
   }
 
   desktopVals() {
@@ -394,8 +394,8 @@ export default class Landing extends Component<Record<string, never>, State> {
       ...this.communityVals(),
       ph: phone("--ph"),
       phSm: phone("--ph-sm"),
-      mf0: map.f[0], mf1: map.f[1], mf2: map.f[2], mapIs0: map.is[0], mapIs1: map.is[1], mapIs2: map.is[2],
-      wf0: wish.f[0], wf1: wish.f[1], wf2: wish.f[2], wishIs0: wish.is[0], wishIs1: wish.is[1], wishIs2: wish.is[2],
+      mf0: map.f[0], mf1: map.f[1], mf2: map.f[2],
+      wf0: wish.f[0], wf1: wish.f[1], wf2: wish.f[2],
       heroStageH: "var(--hero-h)",
       autoMap: this.runs("map"), autoWish: this.runs("wish"), autoRec: this.runs("rec"), autoComm: this.runs("comm"),
       nextMap: this.nextMap, nextWish: this.nextWish, nextRec: this.nextRec, nextComm: this.nextComm,
@@ -439,9 +439,6 @@ export default class Landing extends Component<Record<string, never>, State> {
       anniv: ANNIV.map(([label, date, photo, name, meta]) => ({
         label, date, has: !!photo, future: !photo, src: photo ? P + photo + ".jpg" : "", name, meta, labelC: photo ? "#1c1a17" : "#8a8377",
       })),
-      fan: FAN.map(([k, r, x, cap]) => ({
-        src: P + k + ".jpg", cap, z: 10 - Math.abs(x), tf: `translateX(calc(${x} * var(--fan-x))) translateY(${Math.abs(x) * 18}px) rotate(${r}deg)`,
-      })),
     };
   }
 
@@ -450,12 +447,9 @@ export default class Landing extends Component<Record<string, never>, State> {
     const { y, menu, step, comm, rec } = this.state;
     const map = this.featureVals("map");
     const wish = this.featureVals("wish");
-    const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
     const go = this.go;
     return {
       ...v,
-      storeUrl: /iPhone|iPad/.test(ua) ? storeLinks.ios : storeLinks.android,
-      storeLabel: /iPhone|iPad/.test(ua) ? "iOS 다운로드" : "Android 다운로드",
       ph: phone("--mph"),
       phSm: phone("--mph-sm"),
       heroStageH: "calc(864px * var(--mph-sm) + 60px)",
@@ -488,9 +482,6 @@ export default class Landing extends Component<Record<string, never>, State> {
       meetChips: SOCIAL.map((x, i) => chip(comm === x.id, i + 1, x.short, () => { this.manual("comm"); this.setState((st) => (st.comm === x.id ? null : { commPrev: st.comm, comm: x.id })); }, this.runs("comm"), AUTO_MS.comm, this.nextComm)),
       share: SHARE.map((t, i) => ({
         ...t, tf: `translateX(calc(-50% + ${(i - 1.5) * 44}px)) translateY(${Math.abs(i - 1.5) * 18}px) rotate(${(i - 1.5) * 7}deg)`,
-      })),
-      fan: FAN.map(([k, r, x, cap]) => ({
-        src: P + k + ".jpg", cap, z: 10 - Math.abs(x), tf: `translateX(${x * 56}px) translateY(${Math.abs(x) * 12}px) rotate(${r}deg)`,
       })),
     };
   }

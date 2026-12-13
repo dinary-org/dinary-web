@@ -47,22 +47,22 @@ Vercel 에서 이 저장소를 가져오면 Next.js 로 알아서 잡힙니다. 
 
 모든 문구와 화면은 dinary-app 의 실제 기능에서 가져왔습니다(`app/capture.tsx`, `app/(tabs)/calendar.tsx`, `app/(tabs)/index.tsx`, `src/features/map/*`, `src/features/couple/*`, `src/features/notify/geofence.ts`, `src/features/recap/*`, `src/theme/index.ts`).
 
-- 색 · 글꼴: 앱 `src/theme` 토큰 그대로(종이 #F6F3EC, 카드 #FBFAF6, 먹 #1C1A17, 벽돌 #B4552D …), 제목 고운바탕 Bold · 본문 Noto Sans KR · 라벨 JetBrains Mono.
+- 색 · 글꼴: 앱 `src/theme` 토큰 그대로(종이 #F6F3EC, 카드 #FBFAF6, 먹 #1C1A17, 벽돌 #B4552D …), 글꼴은 사이트 제목 주아체(Jua) · 본문과 라벨 Pretendard, 폰 목업 속 앱 화면(`.app-ui`)만 앱과 같은 고운바탕 Bold · Noto Sans KR · JetBrains Mono.
 - 화면 예시: 촬영(「지금 여기」) → 가게 찾기(「여기 어디예요?」, 50m) → 인증 완료(「방문이 인증되었습니다」, 도장) → 기록, 종이톤 지도와 물방울 핀 · 시트, 캘린더(카테고리 색 막대), 위시리스트와 근처 알림(앱 알림 문구 그대로), 연인 기록장(D+N, 우리의 한 줄, 우리 도장, 콕 찌르기), 분기 리캡 공유 카드(종이 · 먹색 · 계절색 · 쪽빛).
 - 앱 화면은 실제 스크린숏이 아니라 다시 그린 예시이고, 가게 이름과 기록은 가상입니다. 사이트 바닥글에도 적어 두었습니다.
-- 스토어 링크, 후기, 다운로드 수, 출시일은 쓰지 않았습니다. 2026-10-22 기준 App Store(KR) · Google Play 에 `app.dinary` 가 검색되지 않습니다.
+- 후기, 다운로드 수, 출시일은 쓰지 않았습니다.
 - 개인정보 처리방침 · 이용약관 · 계정 삭제 안내는 dinary-app 의 `site/` 페이지를 옮겨 와 이 사이트에서 냅니다: `public/{privacy,terms,delete-account}/index.html` + `public/legal.css`, 주소는 `/privacy` · `/terms` · `/delete-account` (`next.config.ts` 의 rewrite).
 
 ## 자산
 
 - 로고: 앱 `assets/icon.png` (`public/brand/icon.png`, 파비콘 `src/app/icon.png`).
-- 음식 사진: [Unsplash 라이선스](https://unsplash.com/license) 사진을 디자인에서 줄인 파일 그대로 `public/img` 에 두었습니다. 지도 배경은 `public/map`(seoul.jpg · rec.jpg), 체감가격 돼지는 앱의 금색 돼지 저금통(`public/piggy.png`, 64px 로 줄임). 앱 화면 캡처는 `public/screens`(지도 · 위시), `public/compare`(지도 앱과 비교), `public/img/hero-*.jpg` 에 있고, 디자인 원본(1080px)을 828px JPEG 로 줄였습니다.
+- 음식 사진: [Unsplash 라이선스](https://unsplash.com/license) 사진을 디자인에서 줄인 파일 그대로 `public/img` 에 두었습니다. 지도 배경은 `public/map`(rec-full.jpg), 체감가격 돼지는 앱의 금색 돼지 저금통(`public/piggy.png`, 64px 로 줄임). 앱 화면 캡처는 `public/screens`(지도 · 위시), `public/compare`(지도 앱과 비교), `public/img/hero-*.jpg` 에 있고, 디자인 원본(1080px)을 828px JPEG 로 줄였습니다.
 - 공유 카드(`src/app/opengraph-image.png`)는 제공된 PNG 원본(2400 × 1260)을 그대로 사용합니다. 대체 텍스트는 `src/app/opengraph-image.alt.txt` 에 있습니다.
 
 ## 접근성 · 동작
 
 - 건너뛰기 링크, 랜드마크와 제목 구조, 탭 단추에 `role="tab"` · `aria-selected`, 키보드 포커스 표시.
-- `prefers-reduced-motion` 이면 흐르는 사진 띠 · 등장 애니메이션 · 「기록하기」 자동 넘김을 끕니다.
+- `prefers-reduced-motion` 이면 등장 애니메이션 · 「기록하기」 자동 넘김을 끕니다.
 - 방문 통계는 Vercel Web Analytics 와 GA4 를 함께 사용합니다. Vercel 측정은 기존과 동일하고 GA4 웹 Measurement ID `G-0VZ8V5KKRM` 는 공개 식별자입니다(비밀 키 아님). Google의 웹 분석은 쿠키 등 식별자를 사용할 수 있습니다.
 
 ## Google Analytics 4 (GA4)

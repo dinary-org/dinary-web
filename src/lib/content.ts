@@ -54,11 +54,6 @@ export const ANNIV: [string, string, string?, string?, string?][] = [
   ["300일", "26.03.10", "ramen", "하루라멘", "일식 · 퇴근길에 만나 국물 한 그릇"],
 ];
 
-/** 마지막 장의 부채꼴 사진: [사진, 기울기, 자리, 날짜] */
-export const FAN: [string, number, number, string][] = [
-  ["kimchi", -16, -2, "09.06"], ["ramen", -8, -1, "10.08"], ["hero-table", 0, 0, "10.22"], ["latte", 8, 1, "10.12"], ["tteokbokki-bowl", 16, 2, "10.19"],
-];
-
 /** 위쪽 메뉴 */
 export const SECTIONS: [string, string][] = [["capture", "기록하기"], ["map", "지도"], ["diary", "캘린더"], ["recommend", "추천"], ["labels", "라벨"], ["community", "소셜"]];
 /** 바닥글 · 모바일 메뉴 */
