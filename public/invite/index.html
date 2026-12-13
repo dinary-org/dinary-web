@@ -12,6 +12,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
   .open { display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; text-decoration: none; }
+  .install { display: inline-block; margin-top: 12px; margin-left: 6px; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); font-size: 14px; text-decoration: none; }
   .note { margin-top: 18px; color: var(--faint); font-size: 12px; }
 </style>
 </head>
@@ -22,13 +23,21 @@
   <div class="body">
     <p>아래 버튼을 누르면 DINARY 앱이 열리고, 초대한 사람이 친구 목록 맨 위에 떠요.</p>
     <a id="open" class="open" href="#">앱에서 열기</a>
-    <p class="note" id="note">앱이 열리지 않으면 DINARY 를 먼저 설치한 뒤 이 링크를 다시 눌러 주세요.</p>
+    <a id="install" class="install" href="https://apps.apple.com/kr/app/id6823849229">DINARY 설치하기</a>
+    <p class="note" id="note">앱이 없으면 스토어로 이동해요. 설치한 뒤 이 초대 링크를 다시 눌러 주세요.</p>
   </div>
 </div></main>
 <script>
 (function () {
   // 앱 안의 친구 초대 화면: dinary://community/people?invite=<id>
   // 카카오톡 등은 https 링크만 눌리게 보여 주므로, 이 페이지가 중간에서 앱으로 넘겨 줍니다.
+  // 설치 단추와 자동 이동: iPhone 은 App Store, Android 는 Google Play. src/lib/site.ts 와 같은 주소예요.
+  var isAndroid = /android/i.test(navigator.userAgent);
+  // iPadOS 는 Mac 으로 보이므로 터치 여부로 구분합니다.
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var install = document.getElementById("install");
+  if (isAndroid) install.href = "https://play.google.com/store/apps/details?id=app.dinary";
+  var store = install.href;
   var id = new URLSearchParams(location.search).get("id") || "";
   if (!/^[0-9a-zA-Z-]{1,64}$/.test(id)) {
     document.getElementById("open").style.display = "none";
@@ -36,14 +45,26 @@
     return;
   }
   var path = "community/people?invite=" + encodeURIComponent(id);
-  var isAndroid = /android/i.test(navigator.userAgent);
   var href = isAndroid
-    ? "intent://" + path + "#Intent;scheme=dinary;package=app.dinary;end"
+    ? "intent://" + path + "#Intent;scheme=dinary;package=app.dinary;S.browser_fallback_url=" + encodeURIComponent(store) + ";end"
     : "dinary://" + path;
   var a = document.getElementById("open");
   a.href = href;
+  // 앱이 열리면 이 페이지가 가려집니다. 2.5초 뒤에도 그대로 보이면 앱이 없다고 보고 스토어로 보냅니다.
+  // 컴퓨터에서는 자동으로 보내지 않고 설치 단추만 둡니다.
+  var timer;
+  function cancel() { clearTimeout(timer); }
+  function fallback() {
+    cancel();
+    if (!isAndroid && !isIOS) return;
+    timer = setTimeout(function () { if (!document.hidden) location.href = store; }, 2500);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) cancel(); });
+  window.addEventListener("pagehide", cancel);
+  install.addEventListener("click", cancel);
+  a.addEventListener("click", fallback);
   // 바로 한 번 열어 보고, 막히면 버튼으로 다시 누르게 둡니다.
-  setTimeout(function () { location.href = href; }, 50);
+  setTimeout(function () { fallback(); location.href = href; }, 50);
 })();
 </script>
 </body>
