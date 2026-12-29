@@ -1,10 +1,15 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "app.dinary",
       "sha256_cert_fingerprints": [
+        "4A:50:6C:34:BA:5F:6F:64:4C:D1:16:41:EA:55:A3:75:1D:6C:28:B5:F7:82:40:E0:85:9B:C4:46:DC:17:7B:AF",
+        "F2:0C:11:0D:A2:1E:71:E7:A3:26:55:28:09:F6:FF:7D:19:13:15:00:89:78:74:99:2D:3A:7D:24:AC:9E:62:C4",
+        "C6:73:22:4D:6D:9B:36:6B:4C:0C:4B:93:BE:23:47:15:38:57:D5:F3:47:DF:D3:DD:7E:D9:96:CF:70:38:0B:FB",
         "11:73:95:13:EA:AB:82:C1:67:0E:61:81:D6:7B:75:46:CA:D3:77:29:CE:5E:0D:B9:F2:9E:37:C4:FA:D6:24:21"
       ]
     }
