@@ -9,7 +9,7 @@ assert.equal((layout.match(/googletagmanager\.com\/gtag\/js/g) || []).length, 1)
 assert.ok(layout.includes(`gtag('config', '${id}')`));
 const privacy = read("public/privacy/index.html");
 assert.ok(privacy.includes("Google Analytics 4"));
-for (const path of ["public/r/index.html", "public/f/index.html", "public/invite/index.html", "public/meetup/index.html"]) {
+for (const path of ["public/r/index.html", "public/f/index.html", "src/lib/invite.ts", "public/meetup/index.html"]) {
   assert.ok(!read(path).includes(id), `GA4 must not be embedded on token-bearing share page ${path}`);
 }
 console.log("GA4 wiring verified: Next.js root, privacy, and share-page exclusion");
