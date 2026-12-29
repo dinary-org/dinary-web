@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
     ];
   },
   // 초대 링크를 앱으로 바로 여는 확인 파일(Universal Links). 확장자가 없어 JSON 이라고 직접 알려 줍니다.
-  // Android 용 assetlinks.json 은 Google Play 의 앱 서명 키 지문을 씁니다(업로드 키 아님).
+  // Android 용 assetlinks.json 은 Google Play 의 앱 서명 키 지문(지금 키 2개 · 이전 키)과 업로드 키 지문을 함께 씁니다.
   async headers() {
     return [
       {
