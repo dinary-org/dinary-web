@@ -15,3 +15,8 @@ h2 { margin: 0; font-size: 15px; font-weight: 700; }
 p { margin: 8px 0 0; }
 a { color: var(--brick); }
 .back { display: inline-block; margin-top: 64px; font-size: 13px; text-decoration: none; }
+.table { margin-top: 14px; overflow-x: auto; }
+table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13px; line-height: 1.7; }
+th, td { padding: 10px; border: 1px solid #ddd6c8; text-align: left; vertical-align: top; font-weight: 400; word-break: keep-all; }
+thead th, tbody th { background: #efe9dc; font-weight: 700; }
+tbody th { width: 22%; }
